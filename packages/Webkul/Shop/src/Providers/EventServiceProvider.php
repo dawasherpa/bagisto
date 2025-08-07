@@ -68,7 +68,7 @@ class EventServiceProvider extends ServiceProvider
         ],
 
         'sales.invoice.send_duplicate_email' => [
-            [Invoice::class, 'afterCreated'],
+            [Invoice::class, 'sendDuplicateInvoiceMail'],
         ],
 
         'sales.shipment.save.after' => [
