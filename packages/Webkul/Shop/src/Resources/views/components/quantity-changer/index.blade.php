@@ -27,11 +27,13 @@
             >
             </span>
 
-            <p class="w-2.5 select-none text-center max-sm:text-sm">
-                @{{ quantity }}
-            </p>
+            <input
+                class="w-10 select-none border-0 p-0 text-center text-sm font-medium"
+                :value="quantity"
+                @input="updateQuantity"
+            >
             
-            <span 
+            <span
                 class="icon-plus cursor-pointer text-2xl"
                 role="button"
                 tabindex="0"
@@ -68,15 +70,34 @@
 
             methods: {
                 increase() {
-                    this.$emit('change', ++this.quantity);
+                    this.quantity = parseInt(this.quantity, 10) + 1;
+
+                    this.$emit('change', this.quantity);
                 },
 
                 decrease() {
                     if (this.quantity > this.minValue) {
-                        this.quantity -= 1;
+                        this.quantity = parseInt(this.quantity, 10) - 1;
 
                         this.$emit('change', this.quantity);
                     }
+                },
+
+                updateQuantity(event) {
+                    let value = parseInt(event.target.value, 10);
+
+                    if (
+                        ! value
+                        || value < this.minValue
+                    ) {
+                        event.target.value = this.quantity;
+
+                        return;
+                    }
+
+                    this.quantity = value;
+
+                    this.$emit('change', this.quantity);
                 },
             }
         });

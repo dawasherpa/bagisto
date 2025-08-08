@@ -296,7 +296,13 @@ class Configurable extends AbstractType
      */
     public function isItemHaveQuantity($cartItem)
     {
-        return $cartItem->child->getTypeInstance()->haveSufficientQuantity($cartItem->quantity);
+        $quantity = $cartItem->quantity;
+
+        if (is_array($quantity)) {
+            $quantity = reset($quantity);
+        }
+
+        return $cartItem->child->getTypeInstance()->haveSufficientQuantity((int) $quantity);
     }
 
     /**
